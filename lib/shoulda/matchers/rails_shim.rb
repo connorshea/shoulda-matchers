@@ -4,37 +4,66 @@ module Shoulda
     module RailsShim
       class << self
         def action_pack_version
-          Gem::Version.new(::ActionPack::VERSION::STRING)
-        rescue NameError
-          Gem::Version.new('0')
+          @_action_pack_version ||=
+            begin
+              Gem::Version.new(::ActionPack::VERSION::STRING)
+            rescue NameError
+              Gem::Version.new('0')
+            end
         end
 
         def active_record_version
-          Gem::Version.new(::ActiveRecord::VERSION::STRING)
-        rescue NameError
-          Gem::Version.new('0')
+          @_active_record_version ||=
+            begin
+              Gem::Version.new(::ActiveRecord::VERSION::STRING)
+            rescue NameError
+              Gem::Version.new('0')
+            end
         end
 
         def active_model_version
-          Gem::Version.new(::ActiveModel::VERSION::STRING)
-        rescue NameError
-          Gem::Version.new('0')
+          @_active_model_version ||=
+            begin
+              Gem::Version.new(::ActiveModel::VERSION::STRING)
+            rescue NameError
+              Gem::Version.new('0')
+            end
         end
 
         def active_model_lt_7?
-          Gem::Requirement.new('< 7').satisfied_by?(active_model_version)
+          unless defined?(@_active_model_lt_7)
+            @_active_model_lt_7 =
+              Gem::Requirement.new('< 7').satisfied_by?(active_model_version)
+          end
+
+          @_active_model_lt_7
         end
 
         def active_model_gte_8_0?
-          Gem::Requirement.new('>= 8.0').satisfied_by?(active_model_version)
+          unless defined?(@_active_model_gte_8_0)
+            @_active_model_gte_8_0 =
+              Gem::Requirement.new('>= 8.0').satisfied_by?(active_model_version)
+          end
+
+          @_active_model_gte_8_0
         end
 
         def active_model_gte_8_1?
-          Gem::Requirement.new('>= 8.1').satisfied_by?(active_model_version)
+          unless defined?(@_active_model_gte_8_1)
+            @_active_model_gte_8_1 =
+              Gem::Requirement.new('>= 8.1').satisfied_by?(active_model_version)
+          end
+
+          @_active_model_gte_8_1
         end
 
         def active_record_gte_8_1?
-          Gem::Requirement.new('>= 8.1').satisfied_by?(active_record_version)
+          unless defined?(@_active_record_gte_8_1)
+            @_active_record_gte_8_1 =
+              Gem::Requirement.new('>= 8.1').satisfied_by?(active_record_version)
+          end
+
+          @_active_record_gte_8_1
         end
 
         def generate_validation_message(
