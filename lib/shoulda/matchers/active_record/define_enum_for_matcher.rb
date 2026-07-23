@@ -685,14 +685,16 @@ module Shoulda
         end
 
         def singleton_methods_exist?
+          singleton_methods = model.singleton_methods
           expected_singleton_methods.all? do |method|
-            model.singleton_methods.include?(method)
+            singleton_methods.include?(method)
           end
         end
 
         def instance_methods_exist?
+          record_methods = record.methods
           expected_instance_methods.all? do |method|
-            record.methods.include?(method)
+            record_methods.include?(method)
           end
         end
 
